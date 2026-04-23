@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Banking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Online Banking System</h1>
+        
+        <!-- Registration Section -->
+        <div class="card" id="registerCard">
+            <h2>📝 Register New Account</h2>
+            <input type="text" id="regName" placeholder="Full Name">
+            <input type="email" id="regEmail" placeholder="Email">
+            <input type="password" id="regPassword" placeholder="Password">
+            <input type="number" id="regBalance" placeholder="Enter initial Balance">
+            <button onclick="register()">Create Account</button>
+            <p id="regMessage"></p>
+        </div>
+
+        <!-- Login Section -->
+        <div class="card" id="loginCard">
+            <h2>🔐 Login</h2>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p id="loginMessage"></p>
+        </div>
+
+        <!-- Banking Operations (Hidden until login) -->
+        <div id="bankingSection" style="display: none;">
+            
+            <!-- 🔥 NEW: BALANCE SLOT CARD (Prominent Display) -->
+            <div class="balance-slot">
+                <div class="balance-card">
+                    <div class="balance-label">💰 CURRENT BALANCE</div>
+                    <div class="balance-amount" id="balanceDisplay">$0.00</div>
+                    <div class="balance-footer">
+                        <span id="userName"></span> • Account Active
+                    </div>
+                    <button class="refresh-btn" onclick="refreshBalance()">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <!-- Banking Actions -->
+            <div class="actions-grid">
+                <div class="card action-card">
+                    <div class="action-icon">💵</div>
+                    <h3>Deposit Money</h3>
+                    <input type="number" id="depositAmount" placeholder="Enter amount">
+                    <button onclick="deposit()">Deposit</button>
+                    <p id="depositMessage"></p>
+                </div>
+
+                <div class="card action-card">
+                    <div class="action-icon">💸</div>
+                    <h3>Withdraw Money</h3>
+                    <input type="number" id="withdrawAmount" placeholder="Enter amount">
+                    <button onclick="withdraw()">Withdraw</button>
+                    <p id="withdrawMessage"></p>
+                </div>
+
+                <div class="card action-card">
+                    <div class="action-icon">🔄</div>
+                    <h3>Transfer Money</h3>
+                    <input type="number" id="transferToId" placeholder="Recipient User ID">
+                    <input type="number" id="transferAmount" placeholder="Amount">
+                    <button onclick="transfer()">Transfer</button>
+                    <p id="transferMessage"></p>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
